@@ -201,8 +201,9 @@ def main():
                     args.config_path = "acestep-v15-turbo" if "acestep-v15-turbo" in available_models else available_models[0]
                     print(f"Auto-selected config_path: {args.config_path}")
                 else:
-                    print("Error: No available models found. Please specify --config_path", file=sys.stderr)
-                    sys.exit(1)
+                    # Default to acestep-v15-turbo even if models aren't downloaded yet
+                    args.config_path = "acestep-v15-turbo"
+                    print(f"No models found locally, will auto-download: {args.config_path}")
             
             # Get project root (same logic as in handler)
             current_file = os.path.abspath(__file__)
